@@ -1,0 +1,140 @@
+.nav-outer{
+    width: 100%;
+    min-height: 70px;
+    border-image: linear-gradient(to right,  #8100D1, #9929EA) 1;
+    display: flex;
+    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;             
+}
+
+.nav-outer.scrolled {
+    background: #F1EAFF;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+    flex: 1;
+    padding-left: 13%;
+}
+
+.nav-left > img {
+    width: 80px;
+    height: 100%;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    color: #512B81;
+    font-weight: 400;
+    flex: 2;
+    padding-right: 10%;
+}
+
+.nav-right > ul {
+    width: 85%;
+    display: flex;
+    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-right > ul > li:hover{
+    color: #15022d;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.menu {
+    display: none;
+    margin-right: 30px;
+    align-items: center;
+}
+
+.menu > img {
+    width: 40px;
+    height: 40px;
+}
+
+.menu.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.menu.open span:nth-child(2) {
+    opacity: 0;
+}
+.menu.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    z-index: 99;
+}
+
+.mobile-menu.active {
+    max-height: 400px;
+    background: #F1EAFF;
+}
+
+.mobile-menu ul {
+    list-style: none;
+    padding: 10px 0 20px;
+    margin: 0;
+}
+
+.mobile-menu ul li {
+    padding: 14px 30px;
+    color: #512B81;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    -webkit-tap-highlight-color: transparent;
+    /* user-select: none; */
+}
+
+.mobile-menu ul li:hover, .mobile-menu ul li:active {
+    color: #15022d;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .nav-right {
+        display: none; 
+    }
+
+    .menu {
+        display: flex; 
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .nav-left {
+        padding-left: 20px;
+    }
+}
