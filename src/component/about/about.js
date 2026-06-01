@@ -1,8 +1,9 @@
-import React from 'react'
+import React from 'react';
+import './about.css';
 
 const about = () => {
   return (
-    <div>about</div>
+    <div className='about-outer'>about</div>
   )
 }
 

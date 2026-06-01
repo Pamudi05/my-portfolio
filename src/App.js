@@ -20,7 +20,7 @@ function App() {
 
     const sections = {
         HOME: homeRef,
-        'ABOUT US': aboutRef,
+        ABOUT: aboutRef,
         EXPERIENCE: experienceRef,
         PROJECT: projectRef,
         CONTACT: contactRef,
@@ -32,7 +32,12 @@ function App() {
           <NavBar onNavigate={(section) => scrollTo(sections[section])} />
         </div>
         <div className='middle'>
-          <div ref={homeRef} className='section'><Home/></div>
+          <div ref={homeRef} className='section'>
+            <Home 
+              scrollToProjects={() => scrollTo(projectRef)}
+              scrollToContact={() => scrollTo(contactRef)}
+            />
+          </div>
           <div ref={aboutRef} className='section'><About/></div>
           <div ref={experienceRef} className='section'><Experience/></div>
           <div ref={projectRef} className='section'><Project/></div>
