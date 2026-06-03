@@ -36,11 +36,6 @@ const NavBar = ({ onNavigate }) => {
                             {item}
                         </li>
                     ))}
-                    {/* <li>HOME</li>
-                    <li>ABOUT US</li>
-                    <li>EXPERIENCE</li>
-                    <li>PROJECT</li>
-                    <li>CONTACT</li> */}
                 </ul>
             </div>
 
