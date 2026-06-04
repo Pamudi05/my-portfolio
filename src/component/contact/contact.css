@@ -1,0 +1,38 @@
+.contact-outer{
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    border: 1px solid;
+}
+
+.contact-inner{
+    width: 60%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    border: 1px solid red;
+}
+
+.contact-details{
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-detail-top{
+    display: flex;
+    gap: 10px;
+}
+
+.contact-detail-top-left{
+    border: 1.5px solid #e8d9f7;
+    width: 250px;
+    height: 60px;
+    border-radius: 20px;
+}

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useRef  } from "react";
 import './experience.css';
-import { FiChevronDown } from "react-icons/fi";
+import { FiChevronDown, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const experiences = [
   {
@@ -9,33 +9,14 @@ const experiences = [
     company: "Vectorium Labs",
     period: "2026 / 02 – present",
     bullets: [
-      "Developed full-stack applications for both mobile and web platforms, covering frontend and backend functionalities.",
-      "Designed, coded, tested, and debugged software applications focusing on quality and efficiency.",
-      "Collaborated with cross-functional teams, participated in code reviews, and contributed to the full software development lifecycle.",
-      "Gained hands-on experience in modern development practices and tools.",
+      "Currently working as a full-stack developer intern, contributing to both frontend and backend development of web applications, including an AI-based system. Responsible for building user interfaces, developing APIs, and supporting system integration.",
     ],
     projects: [
       {
         id: "1",
-        proname: "File Submission and Delivery System",
+        proname: "Involvement in projects",
         bullets: [
-          "Developed a Point-of-Sale (POS) system with core features including product management, customer management, and order processing",
-          "Implemented secure user authentication (login & registration) with proper validation",
-          "Built and optimized CRUD operations for efficient data handling and system performance",
-          "Designed a layered architecture to ensure scalability, maintainability, and clean code separation",
-          "Streamlined sales workflows to improve transaction efficiency and usability"
-        ],
-        tags: ["React", "NextJs", "NodeJs", "TailwindCss", "Supabase", "AWS"],
-      },
-      {
-        id: "2",
-        proname: "Point of Sale (POS) System",
-        bullets: [
-          "Developed a Point-of-Sale (POS) system with core features including product management, customer management, and order processing",
-          "Implemented secure user authentication (login & registration) with proper validation",
-          "Built and optimized CRUD operations for efficient data handling and system performance",
-          "Designed a layered architecture to ensure scalability, maintainability, and clean code separation",
-          "Streamlined sales workflows to improve transaction efficiency and usability"
+          "Contributing to the development of a scalable AI-based full-stack web application, implementing frontend interfaces and integrating backend APIs"
         ],
         tags: ["React", "NextJs", "NodeJs", "TailwindCss", "Supabase", "AWS"],
       },
@@ -54,13 +35,15 @@ const experiences = [
         id: "1",
         proname: "File Submission and Delivery System",
         bullets: [
-          "Developed a Point-of-Sale (POS) system with core features including product management, customer management, and order processing",
-          "Implemented secure user authentication (login & registration) with proper validation",
-          "Built and optimized CRUD operations for efficient data handling and system performance",
-          "Designed a layered architecture to ensure scalability, maintainability, and clean code separation",
-          "Streamlined sales workflows to improve transaction efficiency and usability"
+          "Developed a web-based File Submission and Delivery System for clients and administrators",
+          "Implemented secure user authentication (login & registration) with access control",
+          "Built features for file upload, download, and document management",
+          "Enabled status tracking to monitor file processing and delivery workflows",
+          "Integrated print functionality for document handling and output",
+          "Designed a structured architecture to ensure scalability, maintainability, and efficient data handling",
+          "Improved client–admin interaction workflows for reliable and streamlined communication",
         ],
-        tags: ["React", "Redux", "NodeJs", "TypeScript", "TailwindCss", "MySql", "PostgreSql", "Docker", "Prisma ORM", "REST API"],
+        tags: ["React", "Redux", "NodeJs", "TypeScript", "TailwindCss", "PostgreSql", "Docker", "Prisma ORM", "REST API"],
       },
       {
         id: "2",
@@ -72,7 +55,7 @@ const experiences = [
           "Designed a layered architecture to ensure scalability, maintainability, and clean code separation",
           "Streamlined sales workflows to improve transaction efficiency and usability"
         ],
-        tags: ["React", "Redux", "NodeJs", "TypeScript", "TailwindCss", "MySql", "PostgreSql", "Docker", "Prisma ORM", "REST API"],
+        tags: ["React", "Redux", "NodeJs", "TypeScript", "MySql", "Docker", "Prisma ORM", "REST API"],
       },
     ],
   },
@@ -109,7 +92,8 @@ const Experience  = () => {
                     <span key={i}>{b}</span>
                   ))}
 
-                  <div className="card-pro">
+                  <ProjectSlider projects={exp.projects} />
+                  {/* <div className="card-pro">
                     <p>Projects</p>
                     {exp.projects.map((pro) => (
                       <div key={pro.id}>
@@ -120,16 +104,13 @@ const Experience  = () => {
                         ))}
 
                         <div className="bottom-lang">
-                          {pro.tags.map((tag) => (      // ✅ tags from pro, not exp
-                                  <span key={tag}>{tag}</span>
-                                ))}
+                          {pro.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
                         </div>
                       </div>
-                      
                     ))}
-
-                    
-                  </div>     
+                  </div>      */}
                 </div>
               </div>
             </div>
@@ -139,5 +120,71 @@ const Experience  = () => {
     </div>
   )
 }
+
+const ProjectSlider = ({ projects }) => {
+  const [current, setCurrent] = useState(0);
+  const touchStartX = useRef(null);
+
+  const prev = () => setCurrent((p) => (p === 0 ? projects.length - 1 : p - 1));
+  const next = () => setCurrent((p) => (p === projects.length - 1 ? 0 : p + 1));
+
+  const onTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const onTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 40) next();
+    if (diff < -40) prev();
+    touchStartX.current = null;
+  };
+
+  const pro = projects[current];
+
+  return (
+    <div
+      className="project-slider"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
+      {/* Header */}
+      <div className="slider-header">
+        <p className="slider-title">Projects</p>
+        <div className="slider-controls">
+          <button onClick={prev} className="slider-btn"><FiChevronLeft /></button>
+          <span className="slider-count">{current + 1} / {projects.length}</span>
+          <button onClick={next} className="slider-btn"><FiChevronRight /></button>
+        </div>
+      </div>
+
+      {/* Project card */}
+      <div className="project-card">
+        <h4 className="project-name">{pro.proname}</h4>
+        <ul className="project-bullets">
+          {pro.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+        <div className="bottom-lang">
+          {pro.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* Dots */}
+      <div className="slider-dots">
+        {projects.map((_, i) => (
+          <span
+            key={i}
+            className={`dot ${i === current ? "dot-active" : ""}`}
+            onClick={() => setCurrent(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export default Experience;

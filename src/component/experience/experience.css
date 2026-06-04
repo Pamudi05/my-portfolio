@@ -86,13 +86,12 @@
   padding: 20px;
 }
 
-
 .card-top {
   cursor: pointer;
   user-select: none;
 }
 
-.card-pro{
+/* .card-pro{
   width: 100%;
   min-height: 100px;
   border: 1px solid;
@@ -102,4 +101,116 @@
 .card-pro p{
   font-size: 13px;
   font-weight: bold;
+} */
+
+/* ── Project Slider ── */
+.project-slider {
+  margin-top: 16px;
+  border: 1px solid #e8d9f7;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slider-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #500c84;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-btn {
+  background: none;
+  border: 1px solid #d4a8f7;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #9929ea;
+  padding: 0;
+  transition: background 0.2s;
+}
+
+.slider-btn:hover {
+  background: #f1eaff;
+}
+
+.slider-count {
+  font-size: 12px;
+  color: #9b82b5;
+  min-width: 32px;
+  text-align: center;
+}
+
+.project-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b1472;
+  margin-bottom: 10px;
+}
+
+.project-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-bullets li {
+  font-size: 13px;
+  color: #774f93;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.project-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9929ea;
+}
+
+/* ── Dots ── */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d4a8f7;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.dot-active {
+  background: #9929ea;
+  transform: scale(1.3);
 }

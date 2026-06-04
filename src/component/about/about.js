@@ -4,7 +4,7 @@ import './about.css';
 const about = () => {
   return (
     <div className='about-outer'>
-      <h2>ABOUT</h2>
+      <h2>About</h2>
       <div className='about-inner'>
         <div className='about-inner-left ele'>
           <div className='about-circle'></div>
