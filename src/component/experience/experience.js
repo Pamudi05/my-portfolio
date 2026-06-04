@@ -91,26 +91,7 @@ const Experience  = () => {
                   {exp.bullets.map((b, i) => (
                     <span key={i}>{b}</span>
                   ))}
-
                   <ProjectSlider projects={exp.projects} />
-                  {/* <div className="card-pro">
-                    <p>Projects</p>
-                    {exp.projects.map((pro) => (
-                      <div key={pro.id}>
-                        <span>{pro.proname}</span>
-                        <span>{pro.proname}</span>
-                        {pro.bullets.map((b, i) => ( 
-                          <span key={i}>{b}</span>
-                        ))}
-
-                        <div className="bottom-lang">
-                          {pro.tags.map((tag) => (
-                            <span key={tag}>{tag}</span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>      */}
                 </div>
               </div>
             </div>
@@ -159,7 +140,7 @@ const ProjectSlider = ({ projects }) => {
       </div>
 
       {/* Project card */}
-      <div className="project-card">
+      <div className="experience-project-card">
         <h4 className="project-name">{pro.proname}</h4>
         <ul className="project-bullets">
           {pro.bullets.map((b, i) => (

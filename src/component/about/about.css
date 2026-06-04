@@ -5,6 +5,7 @@
     align-items: center;
     flex-direction: column;
     box-sizing: border-box;
+    border: 1px solid;
 }
 
 h2 {
