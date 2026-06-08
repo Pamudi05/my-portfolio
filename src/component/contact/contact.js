@@ -2,17 +2,16 @@ import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import './contact.css';
 
-// ── Replace these with your EmailJS credentials ──────────────────
-const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
-// ─────────────────────────────────────────────────────────────────
+const EMAIL_SERVICE_ID  = process.env.REACT_APP_EMAIL_SERVICE_ID;
+const CONTACT_TEMPLATE_ID = process.env.REACT_APP_CONTACT_TEMPLATE_ID;
+const EMAIL_PUBLIC_KEY  = process.env.REACT_APP_EMAIL_PUBLIC_KEY;
+const AUTOREPLY_TEMPLATE_ID = process.env.REACT_APP_AUTOREPLY_TEMPLATE_ID;
 
 const Contact = () => {
   const formRef = useRef();
 
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle");
   const [errors, setErrors] = useState({});
 
   const validate = () => {
@@ -38,16 +37,19 @@ const Contact = () => {
     setStatus("sending");
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name:  form.name,
-          from_email: form.email,
-          message:    form.message,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
+      // Send to me
+      await emailjs.send(EMAIL_SERVICE_ID, CONTACT_TEMPLATE_ID, {
+        from_name:  form.name,
+        from_email: form.email,
+        message:    form.message,
+      }, EMAIL_PUBLIC_KEY);
+
+      // Auto-reply to them
+      await emailjs.send(EMAIL_SERVICE_ID, AUTOREPLY_TEMPLATE_ID, {
+        from_name:  form.name,
+        from_email: form.email,
+      }, EMAIL_PUBLIC_KEY);
+
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch (err) {

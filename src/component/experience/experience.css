@@ -194,14 +194,14 @@
 }
 
 /* ── Dots ── */
-.slider-dots {
+.experience-slider-dots {
   display: flex;
   justify-content: center;
   gap: 6px;
   margin-top: 14px;
 }
 
-.dot {
+.experience-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -210,7 +210,7 @@
   transition: background 0.2s, transform 0.2s;
 }
 
-.dot-active {
+.experience-dot-active {
   background: #9929ea;
   transform: scale(1.3);
 }

@@ -155,11 +155,11 @@ const ProjectSlider = ({ projects }) => {
       </div>
 
       {/* Dots */}
-      <div className="slider-dots">
+      <div className="experience-slider-dots">
         {projects.map((_, i) => (
           <span
             key={i}
-            className={`dot ${i === current ? "dot-active" : ""}`}
+            className={`experience-dot ${i === current ? "dot-active" : ""}`}
             onClick={() => setCurrent(i)}
           />
         ))}

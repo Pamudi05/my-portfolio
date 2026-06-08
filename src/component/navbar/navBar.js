@@ -22,7 +22,7 @@ const NavBar = ({ onNavigate }) => {
         setScrolled(true);
     };
 
-    const navItems = ['HOME', 'ABOUT', 'EXPERIENCE', 'PROJECT', 'CONTACT'];
+    const navItems = ['HOME', 'ABOUT', 'SKILLS', 'EXPERIENCE', 'PROJECT', 'CONTACT'];
 
     return (
         <div className={`nav-outer ${scrolled ? 'scrolled' : ''}`}>
