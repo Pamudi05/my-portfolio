@@ -1,0 +1,48 @@
+.skill-outer {
+    width: 100%;
+    min-height: 30vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.skill-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 10px;
+}
+
+.skill-inner ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    color: #9929EA;
+    font-weight: 800;
+}
+
+.skill-category li {
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1.5px solid;
+}
+
+.skill-category li.active {
+  background: #9929EA;
+  color: white;
+}
+
+.skill-display{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.skill-display ul {
+    color: #774f93;
+}

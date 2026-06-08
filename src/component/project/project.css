@@ -21,7 +21,7 @@
   width:80%;
   min-height: 250px;
   display: flex;
-  border: 1.5px solid #9929EA;
+  border: 2px solid #9929EA;
   border-radius: 12px;
   overflow: hidden;
   transition: box-shadow 0.2s;
