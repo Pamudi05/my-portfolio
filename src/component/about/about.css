@@ -173,3 +173,14 @@ h4 {
         width: auto;
     }
 }
+
+@media (max-width: 1249px) {
+    .about-inner {
+        flex-direction: column;
+    }
+
+    .about-circle {
+        width: 220px;
+        height: 220px;
+    }
+}

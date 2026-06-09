@@ -7,6 +7,9 @@ import Skills from "./component/skills/skills.js";
 import Project from "./component/project/project.js";
 import Contact from "./component/contact/contact.js";
 import { useRef } from "react";
+import { FaGithub } from "react-icons/fa";
+import { GrLinkedin } from "react-icons/gr";
+import { MdEmail } from "react-icons/md";
 
 function App() {
   const homeRef = useRef(null);
@@ -57,7 +60,21 @@ function App() {
           <Contact />
         </div>
       </div>
-      <div className="footer"></div>
+      <div className="footer">
+        <p>Pamudi Niwarthana - Copyright ©2026 All rights reserved</p>
+        <div>
+          <a href="mailto:pamudiniw05@gmail.com" target="_blank" rel="noreferrer" className="icon-link">
+            <MdEmail />
+          </a>
+          <a href="https://github.com/Pamudi05" target="_blank" rel="noreferrer" className="icon-link">
+            <FaGithub />
+          </a>
+          <a href="https://www.linkedin.com/in/pamudi-niwarthna-155416225/" target="_blank" rel="noreferrer" className="icon-link">
+            <GrLinkedin />
+          </a>
+        </div>
+        
+      </div>
     </div>
   );
 }
