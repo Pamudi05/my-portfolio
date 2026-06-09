@@ -16,15 +16,13 @@ h2 {
 .about-inner {
     width: 90%;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column; /* stack vertically on mobile */
+    flex-direction: column;
     gap: 2rem;
 }
 
 .about-inner-left {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
     width: 100%;
 }
@@ -32,9 +30,33 @@ h2 {
 .about-circle {
     box-sizing: border-box;
     border: 2px solid #9929EA;
-    width: 180px;   /* fixed size on mobile */
+    width: 180px;
     height: 180px;
     border-radius: 50%;
+}
+
+.about-cv {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.cv-btn {
+  display: inline-block;
+  padding: 10px 28px;
+  background: linear-gradient(to right, #8100D1, #9929EA);
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.cv-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .about-inner-right {
@@ -43,14 +65,72 @@ h2 {
     width: 100%;
 }
 
-p {
+.about-inner-right > p {
     color: #774f93;
+    font-size: 15px;
 }
 
 h4 {
     padding: 10px 0;
     color: #4b1472;
     font-size: 17px;
+}
+
+.certificate {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+    /* Show roughly 3 cards, hide the rest */
+    max-width: calc(3 * 250px + 2 * 20px); /* 3 cards + 2 gaps */
+}
+
+.certi-outer-box {
+    border: 1.5px solid #9929EA;
+    width: 250px;
+    min-width: 250px;
+    height: 280px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.certi-inner-box-top {
+    border: 1px solid #c99bf7;
+    height: 150px;
+    min-height: 150px;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.certi-inner-box-top > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.certi-inner-box-bottom > span,p{
+    font-size: 12px;
+}
+
+.certificate::-webkit-scrollbar {
+    height: 4px;
+}
+
+.certificate::-webkit-scrollbar-track {
+    background: #f1eaff;
+    border-radius: 10px;
+}
+
+.certificate::-webkit-scrollbar-thumb {
+    background: #9929EA;
+    border-radius: 10px;
+    cursor: pointer;
 }
 
 /* ── Tablet (≥ 600px) ── */

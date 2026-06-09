@@ -59,6 +59,28 @@ const experiences = [
       },
     ],
   },
+  {
+    id: 3,
+    role: "Computer trainee",
+    company: "Land Commissioner Office",
+    period: "2019 / 01 – 2019 / 07",
+    bullets: [
+      "Worked as a Computer Trainee, gaining practical experience with Microsoft Office applications and basic administrative tasks. Developed foundational skills in document creation, data handling, and presentation preparation while supporting day-to-day office work.",
+    ],
+    projects: [
+      {
+        id: "1",
+        proname: "Involvement in work",
+        bullets: [
+          "Prepared and formatted documents, including letter typing using Microsoft Word",
+          "Created and managed spreadsheets in Excel, performing data entry and basic organization tasks",
+          "Worked with Microsoft Access for basic database entry and management",
+          "Designed simple presentations using Microsoft PowerPoint"
+        ],
+        tags: ["Word", "Excel", "Access", "Powerpoint"],
+      },
+    ],
+  },
 ];
 
 const Experience  = () => {
